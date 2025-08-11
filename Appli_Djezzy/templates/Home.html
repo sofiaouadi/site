@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Accueil | Application Djezzy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .bg-image {
+      /* Remplace 'background.jpg' par le nom de ton image */
+      background-image: url('{{ url_for("static", filename="images/backround.jpg") }}');
+      filter: blur(2px);
+      -webkit-filter: blur(2px);
+      height: 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      position: fixed;
+      width: 100%;
+    }
+
+    .bg-text {
+      background-color: rgba(0, 0, 0, 0.5); /* Overlay noir transparent */
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .btn-custom {
+      background-color: #ffc107;
+      color: #000;
+      border: none;
+    }
+
+    .btn-custom:hover {
+      background-color: #e0a800;
+    }
+  </style>
+</head>
+
+<body>
+
+ <header style="display: flex; align-items: center; padding: 10px;">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" style="height: 60px;">
+    <h1 style="margin-left: 15px;">Djezzy Plateform - Traitement Matricules</h1>
+ </header>
+
+
+  <div class="bg-image"></div>
+
+  <div class="bg-text">
+    <h1 class="display-4"><strong>Bienvenue dans l'application</strong></h1>
+    <p class="lead">transformez vos fichiers de matricules en rapports complets avec des informations détaillées en quelques clics.</p>
+    <a href="{{ url_for('login') }}" class="btn btn-custom btn-lg mt-3">Connexion pour Commencer</a>
+  </div>
+
+  <footer style="background-color: #222; padding: 20px; text-align: center; color: white; margin-top: 50px;">
+  <p style="font-weight: bold; font-size: 18px;">2025 Djezzy Plateform | Traitement rapide et intelligent </p>
+  </footer>
+
+</body>
+</html>
